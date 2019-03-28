@@ -1,3 +1,7 @@
+Short Answer: The engine is like a C++ library. You'll be able to acess it's functions and classes to make your game easily.
+
+Long Answer:
+
 ## Objects and Object Types
 
 _Object Types_ are the classes, and _Objects_ are their instances.
