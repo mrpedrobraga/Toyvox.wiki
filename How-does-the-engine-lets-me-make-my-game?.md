@@ -55,13 +55,39 @@ The eventing aspect guarantees that the System will be able to manipulate the ob
 They objects, don't contain any piece of logic, just their unique properties.
 They're more like toys, puppets that the system can play with.
 
-Also, there will be default functions to test specific conditions, so you won't have to make all of them for yourself.
-Some conditions like "is A overlapping B" are needed in many games, so we'll make them on a library.
+Also, there will be default functions to test conditions that doesn't need the custom instance variables, or checks a condition with the system itself (like `onUpdate()` or `onLayoutStarted()`), so you won't have to make all of them for yourself. Those conditions, that may be needed for the majority of the games made with the engine, will be present on the default conditions library. So you'll be able to check them without much difficulty.
 
 To setup an event, you can create functions and set the event's condition and actions to pointers to them
-(You will probably make a file just for a certain type of events -- an eventing sheet!)
+(You will probably make a header file just to group your conditions and actions -- an eventing sheet!)
+
+The event's condition is a pointer to a function that returns a `bool`. Also, you can add multiple conditions to an event, in a certain order. The actions will only be executed if all the conditions return `true`.
+
+Also, the event can be in Trigger Once mode. In that mode, even if the condition remains true, the actions will be executed only once! That's what differs KeyPress, and KeyDown, for example:
+
+```
+Key B is down -> //repeats this code every tick until B isn't down anymore.
+
+[TriggerOnce] Key A is down -> //executes this code once, and will only execute again when you release and press A again.
+```
+
+This system is very powerful because you can make a trigger to detect anything that happens with your objects. And then you can add your own code, to handle it.
+
+***
+
+> ### Before continuing, let's refresh some of our terminology of variables!
+> * With *Global Variables* we'll be referring to variables declared outside any of the functions. They are acessible from any of them.
+> * With *Local Variables* we'll be referring to variables declared inside an event, thus, inacessible from outside. It's value can be saved onto a Global Variable, however.
+> * *Instance Variables* are defined by an Eventing Group or Object Type. Every member of one of those inherits the variable slots, but have their own values to it.
+> * *Property* are the variables that are default between the object, and not set by the user. For example, the Object's position, size, or the Layout current camera.
 
 ### Eventing Groups
 
 Toyvox will allow to create Eventing Groups, so you can stack objects that are similar.
 Any events that references an Eventing Group, references all of it's children object types.
+Eventing Groups, similar to Object Types, can have instance variables.
+
+The difference between an Object Type and an Eventing Group is that that's the only thing they can do,
+group Object Types together.
+
+An Eventing Group that has two Object Types included, behaves like a superclass of those. You can't, however, add
+Eventing Groups to Eventing Groups, so there's no actual said hierarchy structure.
