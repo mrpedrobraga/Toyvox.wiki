@@ -91,3 +91,24 @@ group Object Types together.
 
 An Eventing Group that has two Object Types included, behaves like a superclass of those. You can't, however, add
 Eventing Groups to Eventing Groups, so there's no actual said hierarchy structure.
+
+## So, about the models...
+
+Every Object will have a set of animations with settable speed (and relative duration of frames) as well as some other things (loopable, ping-pong, etc).
+Via eventing, you'll be able to set an object's current animation, and also the frame.
+
+Every frame holds a *voxel model* and *model points*.
+
+### Voxel Models
+
+They are going to be stored as an array of ints. Each int represents the color of a voxel (1 byte for each channel, and 1 for alpha). Since they would be hard to write without any tool, there are default functions to drawing onto those models.
+
+But that's still unpractical to do, so there will be an editor, in parallel with Toyvox, that will help you create animations and visualize them before actually using them on the objects.
+
+### Model points
+
+Model points are points defined based on the local coordinates of a model. Therefore, they may be assigned to a voxel (that exists or not) of a model. The interesting of the model points, is that they keep the relative position/angle to the model even when it gets scaled, rotated or moved.
+
+The origin of an object is a model point that can not be deleted. It's present for every object. It's a special point, because it will always align to the object's world (x, y, z) and all the other points will be relative to the origin (the model always rotate around the origin).
+
+Model points are useful, por example, to create a gun that shoots laser from a specific place in the model, or make an item stay at the hand of the player.
