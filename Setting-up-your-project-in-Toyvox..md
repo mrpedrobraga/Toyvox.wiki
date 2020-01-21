@@ -6,6 +6,8 @@ First, your main file should include `"tvxcore.h"` to access all of Toyvox's fea
 Second, a recommended way of organizing your code is using header files.
 In the end, it's up to you, but organizing the declarations is important to speed up the workflow.
 
+All the types in tvxcore are inside the 'tvx' namespace. You can use `tvx::`, or `using namespace tvx;` at the top of your project.
+
 You can have two files, a header `main.h` and a body `main.cpp` or one header for each stage.
 It's all up to you, really, but keep in mind that there's an order to initialize our modules.
 
